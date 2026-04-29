@@ -1,0 +1,115 @@
+name: Bug report
+description: Report a bug or unexpected behaviour in Workjournal.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report. The fields below help us route the issue without a follow-up round-trip — please pick the closest match even if you're unsure (use **I don't know** for either dropdown if the answer genuinely isn't clear).
+
+        For private / account / billing / data issues, please use the in-product email-support form at [app.workjournal.pro/support](https://app.workjournal.pro/support) instead — those reach the team privately and get attached to your account context.
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Workjournal surface
+      description: Which Workjournal surface were you using when the issue occurred?
+      options:
+        - i-dont-know
+        - web
+        - cli
+        - mcp
+        - skill
+        - api
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      description: Which client were you driving the surface with? (Mostly relevant for the CLI / MCP / skill surfaces — use **web-browser-direct** if you were using `app.workjournal.pro` directly without an AI agent.)
+      options:
+        - i-dont-know
+        - ai-anthropic-claude-desktop
+        - ai-anthropic-claude-mobile
+        - ai-anthropic-claude-web
+        - ai-anthropic-claude-code
+        - ai-openai-chatgpt-web
+        - ai-openai-chatgpt-desktop
+        - ai-openai-chatgpt-mobile
+        - ai-openai-codex
+        - ai-perplexity-desktop
+        - ai-perplexity-mobile
+        - ai-perplexity-web
+        - web-browser-direct
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: |
+        e.g. "When I run `workjournal entries write -t 'foo' -s 'bar' -b 'baz'`, the CLI exits with code 1 and prints `Error: JWT expired` instead of refreshing the token."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this on our end? Numbered steps work best.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Include error messages, stack traces, screenshots if helpful.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: |
+        Which version of the affected surface? Examples — CLI: `workjournal --version` or `npm view @workjournal/cli version`; MCP server: `npm view @workjournal/mcp-server version`; skill: the `version:` line in `SKILL.md`; web: the date you observed it.
+      placeholder: "e.g. @workjournal/cli@0.11.0 or web 2026-04-29"
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version (for CLI/MCP), browser (for web), Docker image if applicable.
+      placeholder: "e.g. Linux x86_64, Node 22 from node:lts-alpine in Docker"
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Logs, related issues, additional context, screenshots.
+    validations:
+      required: false
